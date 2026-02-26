@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Puddle - Conversation Detail{% endblock %}
+
+{% block content %}
+    <h1 class="text-2xl font-bold mb-4 text-center">Conversation Detail</h1>
+    {% for message in conversation.messages.all %}    
+        <div class="flex inline-block border border-gray-200 rounded-lg p-4 mb-4 {% if message.created_by == request.user %}bg-blue-100 {% else %}bg-gray-100{% endif %}">
+           <div>                
+                <p class="text-xl font-semibold"><strong>{{ message.created_by.username }}  {% if message.created_by != request.user %}<a class="text-blue-500 font-normal hover:underline" href="mailto:{{ message.created_by.email }}">{{ message.created_by.email }}</a>{% endif %}</strong> @ {% load tz %} {% timezone 'America/Bogota' %}{{ message.created_at }}{% endtimezone %} </p>
+                <p class="text-gray-600">{{ message.content }}</p>
+                                
+            </div>
+        </div>
+    
+    {% endfor %}
+    <form method="post" action=".">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="mt-4 px-4 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-700">Send Message</button>  
+    </form>
+{% endblock %}
